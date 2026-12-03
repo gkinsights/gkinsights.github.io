@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salesforce: the automation surcharge | Gaurav Kumar</title>
+<meta name="description" content="Salesforce's new meter for AI agents charges one cent for a simple action and ten cents when the action sets off a Flow or Apex trigger. In most mature orgs, existing automation will set the size of the bill, and an agent readiness audit is the way to measure it before metering starts.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="index.html">Gaurav Kumar</a></p>
+  <p class="kicker">Pricing analysis</p>
+  <h1>The automation surcharge: What Salesforce's agent meter means for orgs with years of old Flows</h1>
+  <p class="lede">On December 2, 2026, Salesforce published how it will charge for AI agents that work inside customer orgs. A simple action costs one cent. Any action that sets off a Flow or Apex trigger costs ten. In most mature orgs, existing automation will set the size of the bill more than agent volume will, and the time to measure it is before metering starts.</p>
+  <p class="meta">by Gaurav Kumar · December 2026</p>
+  <p class="kicker">Framework: The $100 receipt</p>
+
+  <p>The announcement came on the same day as Salesforce's third quarter results for fiscal 2027. Revenue rose 13 percent to $11.6 billion, and the shares fell about 10 percent in after-hours trading on a softer fourth quarter outlook. The earnings drew most of the attention. For the companies that run Salesforce, the pricing post is the more consequential document, because it turns every automation built in an org over the past decade into a possible cost line for AI agents.</p>
+  <p>Salesforce has said it does not meter or charge for agent usage today, and that it will give at least 30 days' written notice before it starts. That leaves a window to find out what the bill will look like. This review sets out how the meter works, where the cost comes from, and what an agent readiness audit should cover.</p>
+
+  <div class="exhibit">
+    <p class="kicker">Exhibit 1</p>
+    <p class="head">The meter has two prices, and the higher one applies whenever an agent's action sets off automation.</p>
+    <div class="tiles">
+      <div class="tile"><div class="v">$0.01</div><div class="l">Standard action: one create, read, update, or delete on one object</div></div>
+      <div class="tile"><div class="v">$0.10</div><div class="l">Advanced action: work across several objects, or any call that triggers a Flow or Apex</div></div>
+      <div class="tile"><div class="v">500</div><div class="l">Included personal-agent actions per user per month, Enterprise and Unlimited</div><div class="d up">Pooled across users</div></div>
+      <div class="tile"><div class="v">12,500</div><div class="l">Included personal-agent actions per user per month, Max and Agentforce 1</div><div class="d up">25 times Enterprise</div></div>
+      <div class="tile"><div class="v">Dec 8</div><div class="l">Personal agents and agent registration generally available</div></div>
+      <div class="tile"><div class="v">Mar 8</div><div class="l">2027 deadline to register personal agents already in use</div></div>
+    </div>
+    <p class="src">Source: Salesforce, "How agents will work with Salesforce, and what it will cost" (December 2, 2026).</p>
+  </div>
+
+  <h2>Two kinds of agents, two ways of paying</h2>
+  <p>Salesforce separates agents by whom they act for. Personal agents act as one user and can do only what that user can do. They include Salesforce's connections for Claude, Copilot, and ChatGPT, as well as partner and custom agents. Connecting them is included in most current editions, and each edition comes with a monthly allowance of actions per licensed user, from 200 in Starter and Pro Suite to 500 in Enterprise and Unlimited, 5,000 in Core and Advanced, and 12,500 in Max. The allowance is pooled across all licensed users and resets each month. Beyond it, customers buy Flex Credits for the extra work or move to a higher edition.</p>
+  <p>Enterprise agents act for the organization as a whole, such as a background agent that cleans pipeline data or routes cases. They have no included allowance and are metered from their first action. Salesforce's own Agentforce and Slackbot, and its acquired products Fin and Qualified, sit outside this meter under their own published pricing. Traditional integrations that are not agents keep their current API limits.</p>
+
+  <div class="exhibit">
+    <p class="kicker">Exhibit 2</p>
+    <p class="head">Whether an agent counts as personal or enterprise decides whether its first action is free.</p>
+    <div class="vs">
+      <div class="r"><span>Attribute</span><span>Personal</span><span>Enterprise</span></div>
+      <div class="r"><span>Acts for</span><span>One user</span><span>The organization</span></div>
+      <div class="r"><span>Included actions</span><span>Pooled allowance per user</span><span>None</span></div>
+      <div class="r"><span>Billing</span><span>Flex Credits above the pool</span><span>Flex Credits from the first action</span></div>
+      <div class="r"><span>Availability</span><span>December 8, 2026</span><span>Targeted for February</span></div>
+    </div>
+    <p class="src">Source: Salesforce, "How agents will work with Salesforce, and what it will cost" (December 2, 2026).</p>
+  </div>
+
+  <h2>The price is set by the object an agent touches</h2>
+  <p>The rule that matters most is in one line of Salesforce's definitions: if a simple record update fires a record-triggered Flow or Apex trigger in the org, it counts as Advanced. The price is a step. An update costs one cent when nothing fires and ten cents when anything fires. By the published definitions, one call that sets off five Flows is still one Advanced action, so the number of Flows on an object does not change the price of a call. What changes it is whether any automation runs at all.</p>
+  <p>That shifts the question an administrator should ask. The useful question is which objects each agent will write to, and whether any automation sits on them. In most mature orgs, the objects agents are most likely to update, such as Opportunity, Case, Lead, and Account, are the ones that have collected the most automation over the years. For those orgs, nearly every agent write to a core object is likely to be priced as Advanced.</p>
+
+  <div class="exhibit">
+    <p class="kicker">Exhibit 3</p>
+    <p class="head">When every agent write sets off automation, nine-tenths of the bill pays for the automation.</p>
+    <div class="receipt single">
+      <div class="rt">The $100 receipt &middot; per $100 of Advanced agent actions</div>
+      <div class="rh"><span>Item</span><span>$</span></div>
+      <div class="ri"><span>The record change, at the Standard rate</span><span>10</span></div>
+      <div class="ri"><span>Premium for the automation the change sets off</span><span>90</span></div>
+      <div class="rtot"><span>Total</span><span>100</span></div>
+      <div class="rnote">$100 buys 1,000 Advanced actions. The same 1,000 record changes would cost $10 at the Standard rate if no automation fired.</div>
+    </div>
+    <p class="src">Source: Salesforce published action prices (December 2, 2026). The split is this review's restatement of the gap between the Standard and Advanced rates.</p>
+  </div>
+
+  <p>The scale becomes clear with one agent. Take an enterprise agent that makes 1,000 record updates a day, about 30,000 a month. That volume is this review's assumption. If no automation fires on those records, the agent costs about $300 a month. If automation fires on every update, it costs about $3,000, or $36,000 a year, for one agent doing one job.</p>
+
+  <div class="exhibit">
+    <p class="kicker">Exhibit 4</p>
+    <p class="head">The same agent, doing the same work, costs ten times as much on an object with automation.</p>
+    <div class="vs">
+      <div class="r"><span>One enterprise agent, 30,000 updates a month</span><span>No automation</span><span>Automation fires</span></div>
+      <div class="r"><span>Price per action</span><span>$0.01</span><span class="now">$0.10</span></div>
+      <div class="r"><span>Monthly cost</span><span>$300</span><span class="now">$3,000</span></div>
+      <div class="r"><span>Annual cost</span><span>$3,600</span><span class="now">$36,000</span></div>
+    </div>
+    <p class="src">Source: Salesforce published action prices (December 2, 2026). Volume is an illustrative assumption; costs are this review's calculations.</p>
+  </div>
+
+  <p>The pool changes the picture for personal agents. A 200-seat Enterprise org has 100,000 included actions a month, so the same 30,000 updates run by personal agents would fit within its allowance. Salesforce's post states the allowance in actions. It does not say whether an Advanced action draws down the pool faster than a Standard one, which is one of the points customers should confirm.</p>
+  <p>For context, Salesforce's own Agentforce has been sold through Flex Credits at $0.10 per action since May 2025, or through per-user add-ons with unmetered employee use. On the published rates, a third-party agent doing simple single-object work is cheaper per action than an Agentforce action bought with Flex Credits. Once automation fires, the two cost the same per action.</p>
+
+  <h2>What an agent readiness audit should cover</h2>
+  <p>The meter turns a long-standing housekeeping problem into a forecastable cost. An audit gives a platform owner the numbers before the first invoice. In this review's view, it has five parts.</p>
+
+  <div class="flow">
+    <div class="step"><b>1. Inventory</b><span>Every agent touching the org, classified as personal or enterprise</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>2. Write map</b><span>Objects and fields each agent reads and writes</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>3. Trigger map</b><span>Flows, Apex, and other automation on each object</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>4. Cost model</b><span>Actions by tier against the pooled allowance</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>5. Redesign</b><span>Cleanup and call design ranked by savings</span></div>
+  </div>
+
+  <ol style="margin-top:28px;">
+    <li><p><em>Inventory and classify.</em> List every agent with access to the org, including connections individual employees have set up on their own. Classify each as personal or enterprise, and register personal agents before the March 8, 2027 deadline. Salesforce requires agents to identify themselves and does not permit an agent to be disguised as an ordinary integration, so the classification has to reflect what each agent does.</p></li>
+    <li><p><em>Map where agents write.</em> For each agent and use case, record the objects and fields it reads and updates, and whether a single task spans several objects. Work across several objects is Advanced whatever automation exists, so a task design that touches three objects is priced differently from one that touches one.</p></li>
+    <li><p><em>Map what fires.</em> For each object on the write map, list record-triggered Flows, Apex triggers, and other automation, with an owner and a last-modified date. Flag automation that is dormant, duplicated, or no longer tied to a business rule.</p></li>
+    <li><p><em>Model the cost.</em> Estimate monthly actions per agent by tier, set them against the pooled allowance, and run scenarios for adoption growth. Compare the cost of buying Flex Credits with moving to an edition that carries a larger allowance, since Core and Advanced include 10 times the Enterprise allowance and Max includes 25 times.</p></li>
+    <li><p><em>Redesign where it pays.</em> Retire dead automation, consolidate overlapping Flows, and design agents to combine several field changes into one call. Removing one Flow does not lower the price of a call if other automation still fires on that object, so savings come from clearing an object's write path entirely or from making fewer calls. Salesforce says sandboxes, scratch orgs, and Developer Edition orgs are free to build in within fair-use limits, which makes it possible to measure actions on real workflows before committing.</p></li>
+  </ol>
+
+  <div class="callout">
+    <div class="t">Questions to settle with Salesforce before metering starts</div>
+    Does a record-triggered Flow whose entry conditions are not met count as triggered? Do Advanced actions draw down the personal allowance faster than Standard actions? What happens to personal agents not registered by March 8, 2027? How will bulk operations be counted? What usage reporting will customers see before the first bill? The December 2 post does not answer these.
+  </div>
+
+  <h2>Why this is a services opening</h2>
+  <p>For in-house platform teams and Salesforce consulting partners, the audit is a short, well-bounded piece of work with a clear deadline. Personal agents arrive on December 8, enterprise and partner agents are targeted for February, registration closes on March 8, 2027, and charging can begin 30 days after Salesforce gives notice. Its outputs are concrete: an agent register, an object-by-object trigger map, a cost forecast by scenario, and a cleanup backlog ranked by savings.</p>
+  <p>Each output leads to further work. The trigger map becomes an automation cleanup program, the cost model becomes the fact base for edition and credit negotiations at renewal, and the write map becomes the design standard for new agents. For partners, the audit opens a conversation with platform owners who face a new cost line and have not yet sized it. For customers, it is cheaper to run the audit now than to discover the automation surcharge on the first invoice.</p>
+
+  <hr>
+  <p class="sources"><strong>Gaurav Kumar</strong> is a highly experienced strategy and competitive intelligence professional. The views expressed are his own and do not represent his organization. This review is based solely on public information and is not investment advice.</p>
+
+  <p class="kicker">Sources</p>
+  <ul class="sources">
+    <li><a href="https://www.salesforce.com/news/stories/agents-pricing-packaging-update/">Salesforce, How agents will work with Salesforce, and what it will cost (December 2026)</a></li>
+    <li><a href="https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/">Salesforce third quarter fiscal 2027 results (December 2026)</a></li>
+    <li><a href="https://www.investing.com/news/company-news/salesforce-q3-fy27-slides-record-results-ai-surge-shares-sink-on-outlook-93CH-5062908">Investing.com on Salesforce shares after third quarter results (December 2026)</a></li>
+    <li><a href="https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/">Salesforce introduces flexible Agentforce pricing (May 2025)</a></li>
+    <li><a href="https://www.salesforce.com/agentforce/pricing/">Salesforce, Agentforce pricing</a></li>
+  </ul>
+</div>
+</body>
+</html>
